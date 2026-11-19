@@ -38,3 +38,11 @@
 	# ╚═══════════════╩══════════════╩══════════════╩══════════════╝
 	# From: https://stackoverflow.com/questions/3206843/how-line-ending-conversions-work-with-git-core-autocrlf-between-different-operat/41282375#41282375
 	autocrlf = input
+[merge]
+	tool = vscode
+[mergetool "vscode"]
+	cmd = code --wait $MERGED
+[diff]
+	tool = vscode
+[difftool "vscode"]
+	cmd = code --wait --diff $LOCAL $REMOTE

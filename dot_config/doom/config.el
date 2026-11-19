@@ -44,7 +44,7 @@
 (setq org-directory "~/Documents")
 (setq org-log-into-drawer t)
 (setq org-agenda-dim-blocked-tasks nil)
-(setq org-refile-targets '((nil :maxlevel . 6) (org-agenda-files :maxlevel . 6)))
+(setq org-refile-targets '((nil :maxlevel . 9) (org-agenda-files :maxlevel . 9)))
 (map! "C-c c" #'org-capture)
 (defun my/org-set-created-property ()
   "Set CREATED property to current timestamp, unless it already exists."
@@ -67,6 +67,20 @@
   "Instantly insert an inactive timestamp with the current date and time."
   (interactive)
   (org-insert-time-stamp (current-time) t t))
+(defun my/org-goto-random-todo-child ()
+  "Jump to a random TODO direct child of the current heading."
+  (interactive)
+  (let* ((parent-level (org-current-level))
+         (children
+          (org-map-entries
+           (lambda ()
+             (when (= (org-current-level) (1+ parent-level))
+               (point)))
+           "TODO=\"TODO\""
+           'tree)))
+    (if children
+        (goto-char (seq-random-elt (delq nil children)))
+      (user-error "No TODO direct children"))))
 (after! org
   (setq org-default-notes-file (concat org-directory "/life.org"))
   ;; modified from https://github.com/doomemacs/doomemacs/blob/c2ff579a28ecfec90c343417bc04b2a9569d9ed7/modules/lang/org/config.el#L157

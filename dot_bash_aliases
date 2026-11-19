@@ -1,3 +1,11 @@
 alias rrm='gtrash put -v'
+
+if [[ $- == *i* ]]; then
+  rm() {
+    echo "Use 'rrm' instead (or '\rm' / 'command rm' to bypass)." >&2
+    return 1
+  }
+fi
+
 alias cm='chezmoi -v'
 alias g='git'

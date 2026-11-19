@@ -201,6 +201,11 @@ if [ -d "$HOME/.local/opt/scrcpy-linux-x86_64-v4.0" ]; then
   export PATH="$HOME/.local/opt/scrcpy-linux-x86_64-v4.0:$PATH"
 fi
 
+# Android SDK
+if [ -d "$HOME/.local/opt/Android/Sdk" ]; then
+  export ANDROID_HOME="$HOME/.local/opt/Android/Sdk"
+fi
+
 # Android SDK Platform Tools (adb)
 if [ -d "$HOME/.local/opt/Android/Sdk/platform-tools" ]; then
   export PATH="$HOME/.local/opt/Android/Sdk/platform-tools:$PATH"
@@ -220,6 +225,12 @@ fi
 if [ -d "$HOME/.bun" ]; then
   export BUN_INSTALL="$HOME/.bun"
   export PATH="$BUN_INSTALL/bin:$PATH"
+fi
+
+# java
+if [ -d "$HOME/.local/opt/jdk-21.0.8" ]; then
+  export JAVA_HOME="$HOME/.local/opt/jdk-21.0.8"
+  export PATH="$JAVA_HOME/bin:$PATH"
 fi
 
 # miniflux
