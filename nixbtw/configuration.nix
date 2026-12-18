@@ -4,10 +4,9 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [ # Include the results of the hardware scan.
+      /etc/nixos/hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   # 2026-12-18 boot.loader.systemd-boot.enable = true;
@@ -115,6 +114,10 @@
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
   ];
+
+  environment.shellAliases = {
+    g = "git";
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
