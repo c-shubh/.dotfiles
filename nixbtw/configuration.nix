@@ -102,9 +102,52 @@
   programs.git = {
     enable = true;
     config = {
-      user.name = "Shubh A Chudasama";
-      user.email = "commit@cshubh.com";
       init.defaultBranch = "master";
+      user = {
+        name = "Shubh A Chudasama";
+        email = "commit@cshubh.com";
+      };
+      alias = {
+        br = "branch";
+        sw = "switch";
+        ci = "commit";
+        cia = "commit --amend";
+        ckpt = "commit --message 'Checkpoint'";
+        cif = "commit --fixup";
+        st = "status";
+        # I found the below hist alias in some tutorial while learning git and had been using ever since.
+        # hist = log --pretty=format:'%C(yellow)%h %Creset%ad | %s%d [%an]' --graph --date=format:'%a %b %d %I:%M %p %Y'
+        # below is a version of https://stackoverflow.com/questions/1441010/the-shortest-possible-output-from-git-log-containing-author-and-date/63145145#63145145
+        # modified to match the structure of the `hist` alias I'm used to.
+        hs = "log --pretty='%C(yellow)%h %C(cyan)%ad %Creset%s%C(auto)%d %Cblue[%aN]%C(reset)' --graph --date=format:'%a %b %d %I:%M %p %Y'";
+        # Difftastic aliases, so `git dlog -p` is `git log -p`
+        # with difftastic and likewise for the other subcommands.
+        dlog = "-c diff.external=difft log --ext-diff";
+        dshow = "-c diff.external=difft show --ext-diff";
+        ddiff = "-c diff.external=difft diff";
+      };
+      core = {
+        # 1. Text files checked-out from the repository will keep original EOL characters in your working tree.
+        # 2. Text files in your working tree with CRLF characters are normalized to LF when committed back to the repository.
+        # From: https://stackoverflow.com/questions/3206843/how-line-ending-conversions-work-with-git-core-autocrlf-between-different-operat/4425433#4425433
+        # ╔═══════════════╦══════════════╦══════════════╦══════════════╗
+        # ║ core.autocrlf ║     false    ║     input    ║     true     ║
+        # ╠═══════════════╬══════════════╬══════════════╬══════════════╣
+        # ║               ║ LF   => LF   ║ LF   => LF   ║ LF   => CRLF ║
+        # ║ git checkout  ║ CR   => CR   ║ CR   => CR   ║ CR   => CR   ║
+        # ║               ║ CRLF => CRLF ║ CRLF => CRLF ║ CRLF => CRLF ║
+        # ╠═══════════════╬══════════════╬══════════════╬══════════════╣
+        # ║               ║ LF   => LF   ║ LF   => LF   ║ LF   => LF   ║
+        # ║ git commit    ║ CR   => CR   ║ CR   => CR   ║ CR   => CR   ║
+        # ║               ║ CRLF => CRLF ║ CRLF => LF   ║ CRLF => LF   ║
+        # ╚═══════════════╩══════════════╩══════════════╩══════════════╝
+        # From: https://stackoverflow.com/questions/3206843/how-line-ending-conversions-work-with-git-core-autocrlf-between-different-operat/41282375#41282375
+        autocrlf = "input";
+      };
+      merge.tool = "vscode";
+      mergetool.vscode.cmd = "code --wait $MERGED";
+      diff.tool = "vscode";
+      difftool.vscode.cmd = "code --wait --diff $LOCAL $REMOTE";
     };
   };
 
@@ -113,6 +156,9 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
+    chezmoi
+    antigravity-cli
+    ratarmount
   ];
 
   environment.shellAliases = {
